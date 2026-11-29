@@ -1,6 +1,11 @@
 
 ---
 import { Image } from 'astro:assets';
+
+const whatsapp = '593987352058';
+const mensaje = 'Hola, quisiera conocer más sobre el menú de YOKÓ Coffee & Matcha.';
+const correo = 'valentina.ruiz23112007@gmail.com';
+const instagram = 'yoko_coffeematcha';
 ---
 
 <section class="contacto">
@@ -19,25 +24,89 @@ import { Image } from 'astro:assets';
       <h2>Hablemos y conectemos</h2>
 
       <div class="contacto-enlaces">
-        <div class="contacto-dato">
-          <span>📞 TELÉFONO</span>
-          <strong>0987352058 (dato del proyecto)</strong>
-        </div>
+
+        <a
+          class="contacto-dato"
+          href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(mensaje)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="contacto-icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a9 9 0 0 1-13.3 7.9L3 21l1.6-4.7A9 9 0 1 1 21 11.5Z"/>
+              <path d="M8 8c0 4 4 8 8 8l1-2-3-1-1 1c-2-1-3-2-4-4l1-1-1-3-1 2Z"/>
+            </svg>
+          </div>
+
+          <div class="contacto-texto">
+            <span>WHATSAPP</span>
+            <strong>0987352058</strong>
+            <small>Envíanos un mensaje</small>
+          </div>
+
+          <span class="contacto-flecha" aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          class="contacto-dato"
+          href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(correo)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="contacto-icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+          </div>
+
+          <div class="contacto-texto">
+            <span>CORREO ELECTRÓNICO</span>
+            <strong>{correo}</strong>
+            <small>Escríbenos directamente</small>
+          </div>
+
+          <span class="contacto-flecha" aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          class="contacto-dato"
+          href={`https://www.instagram.com/${instagram}/`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="contacto-icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="0.7" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <div class="contacto-texto">
+            <span>INSTAGRAM</span>
+            <strong>@{instagram}</strong>
+            <small>Descubre más sobre YOKÓ</small>
+          </div>
+
+          <span class="contacto-flecha" aria-hidden="true">↗</span>
+        </a>
 
         <div class="contacto-dato">
-          <span>✉️ CORREO</span>
-          <strong>Por confirmar</strong>
+          <div class="contacto-icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+
+          <div class="contacto-texto">
+            <span>UBICACIÓN</span>
+            <strong>Próximamente</strong>
+            <small>Ubicación por confirmar</small>
+          </div>
         </div>
 
-        <div class="contacto-dato">
-          <span>📷 INSTAGRAM</span>
-          <strong>Por confirmar</strong>
-        </div>
-
-        <div class="contacto-dato">
-          <span>📍 UBICACIÓN</span>
-          <strong>Por confirmar</strong>
-        </div>
       </div>
 
       <p class="contacto-nota">
@@ -68,13 +137,17 @@ import { Image } from 'astro:assets';
 
   .contacto-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 65px;
     align-items: center;
   }
 
+  .contacto-info {
+    min-width: 0;
+  }
+
   .contacto h1 {
-    font-size: clamp(48px, 6vw, 88px);
+    font-size: clamp(38px, 5vw, 72px);
     margin-bottom: 25px;
   }
 
@@ -86,7 +159,7 @@ import { Image } from 'astro:assets';
   }
 
   .contacto h2 {
-    font-size: 38px;
+    font-size: clamp(26px, 3vw, 38px);
     margin-bottom: 25px;
   }
 
@@ -97,25 +170,79 @@ import { Image } from 'astro:assets';
 
   .contacto-dato {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
+    align-items: center;
+    gap: 16px;
     padding: 20px;
     border: 1px solid #D0C8B8;
     background: #F1ECE3;
     border-radius: 8px;
     overflow-wrap: anywhere;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+    transition: background 0.3s ease,
+                border-color 0.3s ease,
+                transform 0.3s ease;
   }
 
-  .contacto-enlaces span {
+  a.contacto-dato:hover {
+    background: #E6E9DC;
+    border-color: #526943;
+    transform: translateY(-3px);
+  }
+
+  a.contacto-dato:focus-visible {
+    outline: 3px solid #526943;
+    outline-offset: 3px;
+  }
+
+  .contacto-icono {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E0E5D6;
+    color: #526943;
+    border-radius: 50%;
+  }
+
+  .contacto-icono svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .contacto-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .contacto-texto span {
     color: #526943;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1px;
   }
 
-  .contacto-enlaces strong {
+  .contacto-texto strong {
     color: #4B352A;
-    font-size: 17px;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .contacto-texto small {
+    color: #7A6557;
+    font-size: 12px;
+  }
+
+  .contacto-flecha {
+    font-size: 20px;
+    color: #526943;
+    flex-shrink: 0;
   }
 
   .contacto-nota {
@@ -130,6 +257,7 @@ import { Image } from 'astro:assets';
   }
 
   .contacto-imagen img {
+    display: block;
     width: 100%;
     height: 650px;
     object-fit: cover;
@@ -145,14 +273,14 @@ import { Image } from 'astro:assets';
     background: #FAF8F3;
     color: #4B352A;
     border-radius: 8px;
-    font-family: Georgia, serif;
+    font-family: 'Playfair Display', Georgia, serif;
     font-size: 24px;
     text-align: center;
   }
 
   @media (max-width: 850px) {
     .contacto-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 35px;
     }
 
@@ -162,6 +290,48 @@ import { Image } from 'astro:assets';
 
     .contacto-imagen img {
       height: 390px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .contacto-dato {
+      padding: 14px;
+      gap: 10px;
+    }
+
+    .contacto-icono {
+      width: 36px;
+      height: 36px;
+    }
+
+    .contacto-icono svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .contacto-texto strong {
+      font-size: 13px;
+    }
+
+    .contacto-texto span {
+      font-size: 10px;
+    }
+
+    .contacto-frase {
+      font-size: 19px;
+      padding: 15px;
+      left: 15px;
+      right: 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contacto-dato {
+      transition: none;
+    }
+
+    a.contacto-dato:hover {
+      transform: none;
     }
   }
 </style>

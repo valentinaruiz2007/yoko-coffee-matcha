@@ -8,68 +8,101 @@ const productos = [
     description: 'Matcha suave combinado con leche cremosa.',
     price: '$4.50',
     image: 'matcha-latte.jpg',
-    alt: 'Taza de matcha latte'
+    alt: 'Taza de matcha latte',
+    category: 'matcha',
+    layers: [
+      { name: 'Matcha', color: '#789546', light: '#b2c785', type: 'matcha' },
+      { name: 'Leche', color: '#e8dfca', light: '#fffaf0', type: 'milk' }
+    ]
   },
   {
     name: 'Iced Latte',
     description: 'Café espresso con leche y hielo.',
     price: '$4.00',
     image: 'iced-latte.jpg',
-    alt: 'Café con leche y hielo'
+    alt: 'Café con leche y hielo',
+    category: 'cafe',
+    layers: [
+      { name: 'Hielo', color: '#c5dfe2', light: '#edf8fa', type: 'ice' },
+      { name: 'Espresso', color: '#80502e', light: '#c28b60', type: 'coffee' },
+      { name: 'Leche', color: '#e8dfca', light: '#fffaf0', type: 'milk' }
+    ]
   },
   {
     name: 'Cold Brew',
     description: 'Café preparado en frío, suave y refrescante.',
     price: '$3.75',
     image: 'cold-brew.jpg',
-    alt: 'Café frío con hielo'
+    alt: 'Café frío con hielo',
+    category: 'cafe',
+    layers: [
+      { name: 'Hielo', color: '#c5dfe2', light: '#edf8fa', type: 'ice' },
+      { name: 'Café frío', color: '#56301e', light: '#9a623c', type: 'coffee' }
+    ]
   },
   {
     name: 'Strawberry Matcha',
     description: 'Matcha con leche cremosa y un toque dulce de fresa.',
     price: '$5.25',
     image: 'strawberry-matcha.jpg',
-    alt: 'Matcha con leche y fresa'
+    alt: 'Matcha con leche y fresa',
+    category: 'matcha',
+    layers: [
+      { name: 'Matcha', color: '#789546', light: '#b2c785', type: 'matcha' },
+      { name: 'Leche', color: '#e8dfca', light: '#fffaf0', type: 'milk' },
+      { name: 'Fresa', color: '#c85d75', light: '#eb9baa', type: 'berry' }
+    ]
   },
   {
     name: 'Croissant',
     description: 'Croissant dorado, crujiente por fuera y suave por dentro.',
     price: '$2.75',
     image: 'croissant.jpg',
-    alt: 'Croissant dorado'
+    alt: 'Croissant dorado',
+    category: 'brunch',
+    layers: [
+      { name: 'Corteza', color: '#c88736', light: '#f4cb83', type: 'croissant' },
+      { name: 'Hojaldre', color: '#e0ad61', light: '#f7dea6', type: 'croissant' }
+    ]
   },
   {
     name: 'Avocado Toast',
     description: 'Pan tostado con aguacate fresco y tomates.',
     price: '$5.50',
     image: 'avocado-toast.jpg',
-    alt: 'Tostada con aguacate y tomates'
+    alt: 'Tostada con aguacate y tomates',
+    category: 'brunch',
+    layers: [
+      { name: 'Tomate', color: '#d95d4c', light: '#f68d75', type: 'tomato' },
+      { name: 'Aguacate', color: '#74964a', light: '#bed48a', type: 'avocado' },
+      { name: 'Pan', color: '#b77c3d', light: '#e7bc7c', type: 'bread' }
+    ]
   }
 ];
 ---
 
 <section class="section">
   <div class="container">
+
+    <div class="menu-filters" aria-label="Categorías del menú">
+      <button type="button" class="filter active" data-filter="todos" aria-pressed="true">Todos</button>
+      <button type="button" class="filter" data-filter="cafe" aria-pressed="false">Café</button>
+      <button type="button" class="filter" data-filter="matcha" aria-pressed="false">Matcha</button>
+      <button type="button" class="filter" data-filter="brunch" aria-pressed="false">Brunch</button>
+    </div>
+
     <div class="product-grid">
-      {productos.map((p) => (
-        <article class="product-card">
+      {productos.map((p, index) => (
+        <article class="product-card" data-category={p.category}>
+
           <div class="product-image">
-            {p.image ? (
-              <Image
-                src={'/imagenes/' + p.image}
-                alt={p.alt}
-                width={326}
-                height={300}
-                loading="lazy"
-              />
-            ) : (
-              <div
-                class="no-photo"
-                aria-label="Imagen del producto no disponible"
-              >
-                YOKÓ
-              </div>
-            )}
+            <Image
+              src={'/imagenes/' + p.image}
+              alt={p.alt}
+              width={326}
+              height={300}
+              loading="lazy"
+            />
           </div>
 
           <div class="product-info">
@@ -80,8 +113,436 @@ const productos = [
           <p class="product-description">
             {p.description}
           </p>
+
+          <div class="product-experience">
+
+            <h3>Descubre {p.category === 'brunch' ? 'tu brunch' : 'tu bebida'} por capas</h3>
+
+            <div class="drink" id={`layers-${index}`}>
+
+              <svg viewBox="0 0 300 320" role="img" aria-label={`Capas de ${p.name}`}>
+
+                <defs>
+                  {p.layers.map((layer, i) => (
+                    <linearGradient id={`gradient-${index}-${i}`}>
+                      <stop offset="0%" stop-color={layer.color}/>
+                      <stop offset="50%" stop-color={layer.light}/>
+                      <stop offset="100%" stop-color={layer.color}/>
+                    </linearGradient>
+                  ))}
+                </defs>
+
+                <ellipse
+                  cx="115"
+                  cy="292"
+                  rx="65"
+                  ry="9"
+                  fill="#d9d4c8"
+                />
+
+                {p.layers.map((layer, i) => ({
+                  ...layer,
+                  i,
+                  y: 130 + (i - (p.layers.length - 1) / 2) * 55,
+                  offset: (i - (p.layers.length - 1) / 2) * 40
+                })).reverse().map((layer) => (
+
+                  <g
+                    class="layer"
+                    style={`--move: ${layer.offset}px`}
+                  >
+
+                    {layer.type === 'ice' ? (
+                      <g>
+                        {[0, 1, 2].map((cube) => (
+                          <g transform={`translate(${57 + cube * 40}, ${layer.y - 9 + (cube % 2) * 9}) rotate(${cube * 12 - 12})`}>
+                            <rect
+                              width="43"
+                              height="45"
+                              rx="9"
+                              fill={`url(#gradient-${index}-${layer.i})`}
+                              stroke="#b2d2d6"
+                              stroke-width="2"
+                            />
+                            <rect
+                              x="7"
+                              y="6"
+                              width="20"
+                              height="6"
+                              rx="3"
+                              fill="white"
+                              opacity=".65"
+                            />
+                          </g>
+                        ))}
+                      </g>
+
+                    ) : layer.type === 'croissant' ? (
+
+                      <g transform={`translate(0 ${layer.y})`}>
+                        <path
+                          d="M43 42 Q40 4 79 -10 Q115 -30 151 -10 Q190 4 187 42 L164 29 Q143 4 115 16 Q87 4 66 29 Z"
+                          fill={`url(#gradient-${index}-${layer.i})`}
+                          stroke={layer.color}
+                          stroke-width="2"
+                        />
+
+                        <g fill="none" stroke={layer.color} stroke-width="3" opacity=".8">
+                          <path d="M79 -9 Q68 7 80 24"/>
+                          <path d="M98 -19 Q87 1 99 15"/>
+                          <path d="M132 -19 Q143 1 131 15"/>
+                          <path d="M151 -9 Q162 7 150 24"/>
+                        </g>
+                      </g>
+
+                    ) : layer.type === 'tomato' ? (
+
+                      <g transform={`translate(0 ${layer.y})`}>
+                        {[75, 115, 155].map((x) => (
+                          <g>
+                            <ellipse cx={x} cy="16" rx="31" ry="19" fill={layer.color}/>
+                            <ellipse cx={x} cy="10" rx="31" ry="17" fill={layer.light}/>
+                            <ellipse cx={x} cy="10" rx="20" ry="10" fill={layer.color}/>
+                            <g fill="#ffe4ab">
+                              <ellipse cx={x - 10} cy="8" rx="2" ry="4"/>
+                              <ellipse cx={x + 10} cy="12" rx="2" ry="4"/>
+                              <ellipse cx={x} cy="6" rx="2" ry="4"/>
+                            </g>
+                          </g>
+                        ))}
+                      </g>
+
+                    ) : layer.type === 'avocado' ? (
+
+                      <g transform={`translate(0 ${layer.y})`}>
+                        {[58, 83, 108, 133, 158].map((x) => (
+                          <g transform={`translate(${x} 0) rotate(18)`}>
+                            <ellipse cx="0" cy="19" rx="19" ry="35" fill={layer.color}/>
+                            <ellipse cx="0" cy="15" rx="13" ry="28" fill={layer.light}/>
+                          </g>
+                        ))}
+                      </g>
+
+                    ) : layer.type === 'bread' ? (
+
+                      <g transform={`translate(0 ${layer.y})`}>
+                        <rect
+                          x="42"
+                          y="3"
+                          width="146"
+                          height="49"
+                          rx="18"
+                          fill={layer.color}
+                        />
+                        <rect
+                          x="46"
+                          y="-5"
+                          width="138"
+                          height="43"
+                          rx="16"
+                          fill={layer.light}
+                          stroke={layer.color}
+                          stroke-width="5"
+                        />
+                        <g fill="#b77c3d" opacity=".5">
+                          <circle cx="70" cy="10" r="3"/>
+                          <circle cx="100" cy="22" r="4"/>
+                          <circle cx="138" cy="8" r="3"/>
+                          <circle cx="163" cy="22" r="3"/>
+                        </g>
+                      </g>
+
+                    ) : (
+
+                      <g>
+                        <path
+                          d={`M${48 + layer.i * 5} ${layer.y}
+                          L${53 + layer.i * 5} ${layer.y + 55}
+                          Q115 ${layer.y + 73} ${177 - layer.i * 5} ${layer.y + 55}
+                          L${182 - layer.i * 5} ${layer.y} Z`}
+                          fill={`url(#gradient-${index}-${layer.i})`}
+                        />
+
+                        <ellipse
+                          cx="115"
+                          cy={layer.y}
+                          rx={67 - layer.i * 5}
+                          ry="18"
+                          fill={layer.light}
+                        />
+
+                        {layer.type === 'matcha' && (
+                          <g fill="#dce8b9" opacity=".85">
+                            <rect x="77" y={layer.y - 13} width="22" height="20" rx="5" transform={`rotate(-15 88 ${layer.y})`}/>
+                            <rect x="108" y={layer.y - 17} width="22" height="21" rx="5" transform={`rotate(12 119 ${layer.y})`}/>
+                            <rect x="141" y={layer.y - 10} width="22" height="20" rx="5"/>
+                          </g>
+                        )}
+
+                        {layer.type === 'berry' && (
+                          <g fill="#a43b54" opacity=".65">
+                            <ellipse cx="85" cy={layer.y + 25} rx="3" ry="5"/>
+                            <ellipse cx="116" cy={layer.y + 43} rx="3" ry="5"/>
+                            <ellipse cx="148" cy={layer.y + 25} rx="3" ry="5"/>
+                          </g>
+                        )}
+                      </g>
+
+                    )}
+
+                    <g class="ingredient-label">
+                      <path
+                        d={`M190 ${layer.y + 18} H205`}
+                        stroke="#858875"
+                        stroke-dasharray="3 3"
+                      />
+                      <text
+                        x="211"
+                        y={layer.y + 22}
+                      >
+                        {layer.name}
+                      </text>
+                    </g>
+
+                  </g>
+                ))}
+
+              </svg>
+
+            </div>
+
+            <button
+              type="button"
+              class="ingredients-button"
+              aria-expanded="false"
+              aria-controls={`layers-${index}`}
+            >
+              Descubrir ingredientes
+            </button>
+
+          </div>
+
         </article>
       ))}
     </div>
   </div>
 </section>
+
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('.menu-filters .filter');
+  const cards = document.querySelectorAll<HTMLElement>('.product-card[data-category]');
+
+  filters.forEach((button) => {
+    button.addEventListener('click', () => {
+      const category = button.dataset.filter;
+
+      filters.forEach((item) => {
+        item.classList.remove('active');
+        item.setAttribute('aria-pressed', 'false');
+      });
+
+      button.classList.add('active');
+      button.setAttribute('aria-pressed', 'true');
+
+      cards.forEach((card) => {
+        card.hidden =
+          category !== 'todos' &&
+          card.dataset.category !== category;
+      });
+    });
+  });
+
+  const ingredientButtons =
+    document.querySelectorAll<HTMLButtonElement>('.ingredients-button');
+
+  ingredientButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const target = button.getAttribute('aria-controls');
+
+      if (!target) return;
+
+      const drink = document.getElementById(target);
+
+      if (!drink) return;
+
+      const expanded = drink.classList.toggle('expanded');
+
+      button.textContent = expanded
+        ? 'Volver a unir las capas'
+        : 'Descubrir ingredientes';
+
+      button.setAttribute('aria-expanded', String(expanded));
+    });
+  });
+</script>
+
+<style>
+  .menu-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+  }
+
+  .filter {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 11px 24px;
+    border: 1px solid #526344;
+    border-radius: 30px;
+    background: transparent;
+    color: #435137;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .filter:hover,
+  .filter.active {
+    background: #435137;
+    color: white;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .product-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card[hidden] {
+    display: none !important;
+  }
+
+  .product-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 326 / 300;
+    overflow: hidden;
+  }
+
+  .product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-description {
+    min-height: 55px;
+  }
+
+  .product-experience {
+    margin-top: auto;
+    padding: 18px;
+    border-radius: 16px;
+    background: #f4f1e7;
+    text-align: center;
+  }
+
+  .product-experience h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: #435137;
+    line-height: 1.3;
+    margin: 0 0 10px;
+  }
+
+  .drink {
+    width: 100%;
+    max-width: 310px;
+    margin: 0 auto;
+  }
+
+  .drink svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .layer {
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .drink.expanded .layer {
+    transform: translateY(var(--move));
+  }
+
+  .ingredient-label {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    fill: #435137;
+  }
+
+  .drink.expanded .ingredient-label {
+    opacity: 1;
+  }
+
+  .ingredients-button {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 10px;
+    background: #435137;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .ingredients-button:hover {
+    background: #657b50;
+  }
+
+  .filter:focus-visible,
+  .ingredients-button:focus-visible {
+    outline: 3px solid #a1b96c;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 900px) {
+    .product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .product-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+
+    .menu-filters {
+      gap: 8px;
+    }
+
+    .filter {
+      padding: 9px 16px;
+      font-size: 13px;
+    }
+
+    .product-description {
+      min-height: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .layer,
+    .ingredient-label,
+    .filter,
+    .ingredients-button {
+      transition: none;
+    }
+  }
+</style>
